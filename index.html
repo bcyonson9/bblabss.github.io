@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Beautiful Love</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load a romantic, readable font (Dancing Script is for decoration) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        script: ['"Dancing Script"', 'cursive'], // For the signature/title accent
+                    },
+                    colors: {
+                        'rose-love': '#be185d', // A deep, romantic rose pink
+                        'petal-pink': '#fbcfe8', // Light pink background accent
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom styles for a soft, elevated look */
+        .card-shadow {
+            box-shadow: 0 10px 30px rgba(190, 24, 93, 0.15); /* Soft rose shadow */
+        }
+
+        /* Keyframe for a gentle pulsing effect on the 'Open Me' button */
+        @keyframes pulse-love {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(190, 24, 93, 0.7);
+            }
+            50% {
+                transform: scale(1.03);
+                box-shadow: 0 0 0 10px rgba(190, 24, 93, 0);
+            }
+        }
+
+        .pulse-button {
+            animation: pulse-love 2s infinite;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 min-h-screen flex flex-col justify-center items-center py-10 px-4">
+
+    <!-- Main Card Container -->
+    <div id="main-content" class="w-full max-w-2xl bg-white rounded-3xl p-8 md:p-16 card-shadow text-center transition-all duration-700">
+        
+        <!-- Header/Title -->
+        <h1 class="text-5x5 md:text-7xl font-script text-rose-love mb-4">
+            A Tribute to My Love
+        </h1>
+        
+        <!-- Dedication -->
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-8">
+            To the most amazing person in my life: Shaena Ira Ordonez
+        </h2>
+
+        <!-- Main Photo Placeholder (Now loads a generic pink placeholder by default) -->
+        <img src="picture/bblabss1.png" 
+             alt="A lovely photo of us" 
+             class="h-64 object-cover w-full rounded-2xl mb-10 mx-auto border-4 border-rose-love/50"
+             onerror="this.onerror=null;this.src='https://placehold.co/800x256/fbcfe8/be185d?text=Photo+Missing+;-)';">
+        
+        <!-- Main Message -->
+        <div class="text-left max-w-2xl mx-auto mb-12">
+            <p class="text-gray-600 text-lg mb-4">
+                This little corner of the internet is dedicated entirely to you, a small reminder of how much joy you bring into my world every single day. From the first time we met to all the quiet moments we share, you make everything brighter.
+            </p>
+            <p class="text-gray-600 text-lg mb-4 italic">
+                Thank you for being my best friend, my greatest adventure, and my safe harbor. You deserve the world, and I'm so lucky I get to share mine with you.
+            </p>
+        </div>
+
+        <!-- The Interactive Button -->
+        <button id="surpriseButton" onclick="revealSurprise()"
+            class="pulse-button bg-rose-love hover:bg-rose-700 text-white font-extrabold py-4 px-10 rounded-full text-xl uppercase tracking-widest transition duration-300 transform shadow-lg focus:outline-none">
+            Click for a Secret Message
+        </button>
+
+    </div>
+
+    <!-- The Hidden Surprise Pop-up (Initially hidden) -->
+    <div id="surprise-modal" 
+         class="fixed inset-0 bg-black bg-opacity-70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        
+        <div class="bg-white rounded-3xl p-8 md:p-12 text-center max-w-xl w-full border-4 border-yellow-400 shadow-3xl transform scale-95 transition-transform duration-500 ease-out"
+             id="modal-card">
+            
+            <svg class="w-16 h-16 mx-auto text-yellow-400 mb-4" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 01-5.656-5.656z" clip-rule="evenodd"></path></svg>
+            
+            <h3 class="text-3xl font-script text-rose-love mb-4">
+                Just a Reminder:
+            </h3>
+            <p class="text-gray-700 text-xl mb-6">
+                You are beautiful, smart, kind, and the only person I want to annoy for the rest of my life. I love you more than words can say! ❤️
+            </p>
+            
+            <button onclick="closeSurprise()"
+                class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-6 rounded-full transition duration-200">
+                Got it!
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer / Signature -->
+    <footer class="mt-8 text-gray-500 text-lg font-script italic">
+        With all my love, Bryl Yonson
+    </footer>
+
+    <!-- JavaScript for Interaction -->
+    <script>
+        const surpriseModal = document.getElementById('surprise-modal');
+        const modalCard = document.getElementById('modal-card');
+
+        /**
+         * Reveals the hidden surprise modal and applies a scaling animation.
+         */
+        function revealSurprise() {
+            surpriseModal.classList.remove('hidden');
+            // Animate scale-in effect
+            setTimeout(() => {
+                modalCard.classList.remove('scale-95');
+                modalCard.classList.add('scale-100');
+            }, 10);
+        }
+
+        /**
+         * Closes the modal and resets the scale for the next open.
+         */
+        function closeSurprise() {
+            modalCard.classList.remove('scale-100');
+            modalCard.classList.add('scale-95');
+            
+            // Wait for the scale animation to finish before hiding
+            setTimeout(() => {
+                surpriseModal.classList.add('hidden');
+            }, 300); 
+        }
+    </script>
+</body>
+</html>
